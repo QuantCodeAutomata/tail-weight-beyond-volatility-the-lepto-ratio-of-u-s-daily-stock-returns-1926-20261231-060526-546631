@@ -1,0 +1,21 @@
+quantity,paper,replicated,verdict
+pooled raw: lr2,0.578,0.578192,reproduced
+pooled raw: z,104,102.506,reproduced
+pooled GARCH-normal: lr2,0.444,0.443453,reproduced
+pooled GARCH-normal: share_removed,0.61,0.627241,reproduced
+pooled GJR-t: lr2,0.441,0.441425,reproduced
+pooled GJR-t: z,38,37.2546,reproduced
+cumulance: pooled_kappa4,21.75,21.7468,reproduced
+cumulance: within_kappa4,15.38,15.3847,reproduced
+cumulance: between_kappa4,6.17,6.17044,reproduced
+cumulance: mean_terms_share,0.01,0.00881516,reproduced
+cumulance: c2,1.5,1.54223,reproduced
+cumulance: kappa_tilde,4.5,4.53762,reproduced
+cumulance: pooled_excess_kurtosis,16.1,16.1218,reproduced
+cumulance: direct_term,4.6,4.62669,reproduced
+cumulance: amplification_term,6.9,6.99805,reproduced
+cumulance: annual_mean_excess_kurtosis,3.6,3.56849,reproduced
+cumulance: cross_year_share,0.78,0.778655,reproduced
+geary_bound: pooled_lr2,0.578,0.578192,reproduced
+geary_bound: within_year_bound,0.587,0.587409,reproduced
+geary_bound: annual_average_bound,0.466,0.464473,reproduced

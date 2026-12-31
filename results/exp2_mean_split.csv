@@ -1,0 +1,2 @@
+samples,length,max_b0_identity_error,min_b0_minus_mad2,min_optimal_minus_b0
+10000,250,7.77156e-16,-5.55112e-16,-1.44329e-15

@@ -1,0 +1,4 @@
+series,mean_lr2,excess,share_removed
+raw,0.450546,0.0909131,0
+GARCH-normal,0.427724,0.068091,0.251031
+GJR-t,0.42245,0.0628169,0.309045

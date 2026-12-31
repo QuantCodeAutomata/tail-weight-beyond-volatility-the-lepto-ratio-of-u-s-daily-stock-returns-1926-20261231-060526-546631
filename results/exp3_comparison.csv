@@ -1,0 +1,77 @@
+quantity,paper,replicated,verdict
+Table 2 1 - G^2: pearson_r,0.96,0.963015,reproduced
+Table 2 1 - G^2: r2,0.93,0.927399,reproduced
+Table 2 ln K: pearson_r,0.90,0.901957,reproduced
+Table 2 ln K: spearman_rho,0.89,0.885653,reproduced
+Table 2 ln K: r2,0.81,0.813526,reproduced
+Table 2 excess kurtosis: pearson_r,0.79,0.792849,reproduced
+Table 2 excess kurtosis: spearman_rho,0.89,0.885653,reproduced
+Table 2 excess kurtosis: r2,0.63,0.62861,reproduced
+Table 2 split balance 4p*(1-p*): pearson_r,-0.61,-0.604826,reproduced
+Table 2 split balance 4p*(1-p*): spearman_rho,-0.47,-0.470028,reproduced
+Table 2 split balance 4p*(1-p*): r2,0.37,0.365814,reproduced
+Table 2 absolute skewness: pearson_r,0.52,0.521115,reproduced
+Table 2 absolute skewness: spearman_rho,0.46,0.457282,reproduced
+Table 2 absolute skewness: r2,0.27,0.271561,reproduced
+Table 2 left share p*: pearson_r,-0.50,-0.501672,reproduced
+Table 2 left share p*: spearman_rho,-0.40,-0.400193,reproduced
+Table 2 left share p*: r2,0.25,0.251675,reproduced
+Table 2 break point: pearson_r,-0.50,-0.495331,reproduced
+Table 2 break point: spearman_rho,-0.34,-0.33954,reproduced
+Table 2 break point: r2,0.25,0.245353,reproduced
+Table 2 skewness: pearson_r,-0.38,-0.3752,reproduced
+Table 2 skewness: spearman_rho,-0.36,-0.355104,reproduced
+Table 2 skewness: r2,0.14,0.140775,reproduced
+Table 2 ln sigma^2: pearson_r,0.21,0.206951,reproduced
+Table 2 ln sigma^2: spearman_rho,0.13,0.135302,reproduced
+Table 2 ln sigma^2: r2,0.04,0.0428289,reproduced
+Table 2 calendar year: pearson_r,-0.17,-0.172289,reproduced
+Table 2 calendar year: spearman_rho,-0.18,-0.18363,reproduced
+Table 2 calendar year: r2,0.03,0.0296834,reproduced
+kurtosis_specification: intercept,0.281,0.280578,reproduced
+kurtosis_specification: slope,0.0986,0.0986273,reproduced
+kurtosis_specification: r2,0.81,0.813526,reproduced
+kurtosis_specification: doubling_effect,0.07,0.0683632,reproduced
+kurtosis_specification: augmented_r2,0.83,0.826866,reproduced
+kurtosis_specification: max_abs_t_added,1.6,1.54645,reproduced
+scale_invariance: correlation,0.990,0.989909,reproduced
+scale_invariance: origin_slope,0.472,0.471497,reproduced
+scale_invariance: origin_r2,0.987,0.979645,reproduced
+scale_invariance: log_slope,1.029,1.02922,reproduced
+scale_invariance: log_slope_se_hc1,0.0145,0.0144649,reproduced
+scale_invariance: unit_t_hc1,2.00,2.01975,reproduced
+scale_invariance: unit_p_hc1,0.048,0.0461392,reproduced
+scale_invariance: unit_p_hc3,0.054,0.0518655,reproduced
+geary_regression: correlation,0.963,0.963015,reproduced
+geary_regression: slope,0.813,0.813605,reproduced
+geary_regression: slope_se_hc1,0.040,0.0396938,reproduced
+geary_regression: r2,0.93,0.927399,reproduced
+geary_regression: joint_t_bound,9.6,9.68125,reproduced
+geary_regression: joint_t_ln_k,2.5,2.53105,reproduced
+geary_regression: max_overshoot,0.0004,0,reproduced
+geary_regression: gap_balance_correlation,-0.87,-0.865959,reproduced
+split_geometry: break_mean_correlation,0.24,0.241763,reproduced
+split_geometry: years_break_below_mean,72,72,reproduced
+split_geometry: binomial_z,4.4,4.4,reproduced
+split_geometry: binomial_p,0.0001,1.25792e-05,reproduced
+split_geometry: median_standardized_break,-0.13,-0.130342,reproduced
+split_geometry: spearman_break_p_star,0.998,0.998002,reproduced
+split_geometry: probe_median_standardized_break,-0.9,-0.735021,partially reproduced
+split_geometry: probe_normal_quantile,-1.28,-1.28155,reproduced
+split_geometry: lowest_p_star,0.028,0.0275591,reproduced
+split_geometry: lowest_p_star_standardized_break,-1.86,-1.85659,reproduced
+crash_sensitivity: lr2_fall,0.05,0.0469214,reproduced
+crash_sensitivity: geary_bound_fall,0.15,0.153243,reproduced
+crash_sensitivity: excess_kurtosis_fall,0.73,0.731781,reproduced
+student_t_mapping: correlation,0.885,0.884598,reproduced
+student_t_mapping: mae,0.031,0.030779,reproduced
+fiscal 1929: gap below bound,0.10,0.100924,reproduced
+fiscal 1929: p*,0.127,0.126712,reproduced
+fiscal 1987: gap below bound,0.09,0.0933845,reproduced
+fiscal 1987: p*,0.028,0.0275591,reproduced
+fiscal 2019: gap below bound,0.09,0.085546,reproduced
+fiscal 2019: p*,0.126,0.126482,reproduced
+fiscal 1948: gap below bound,0.06,0.0586536,reproduced
+fiscal 1948: p*,0.187,0.187279,reproduced
+fiscal 2017: gap below bound,0.06,0.0574681,reproduced
+fiscal 2017: p*,0.104,0.103586,reproduced

@@ -1,0 +1,4 @@
+series,mean_lr2,null_mean,excess,pooled_z,reject_5pct,binomial_p_5pct,reject_1pct,binomial_p_1pct,paired_t,wilcoxon_p,share_of_years_falling,share_removed
+raw,0.450546,0.359633,0.0909131,44.1041,88,1.84713e-100,79,1.65773e-137,,,,0
+GARCH-normal,0.427724,0.359633,0.068091,33.0326,79,1.1665e-82,61,6.12991e-95,5.67724,2.98048e-08,0.73,0.251031
+GJR-t,0.42245,0.359633,0.0628169,30.474,75,1.81203e-75,55,3.94124e-82,6.15493,6.34767e-09,0.74,0.309045

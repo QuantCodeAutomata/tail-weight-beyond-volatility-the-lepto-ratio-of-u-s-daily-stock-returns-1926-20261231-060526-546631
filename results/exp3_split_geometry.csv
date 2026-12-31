@@ -1,0 +1,2 @@
+break_mean_correlation,years_break_below_mean,binomial_z,binomial_p,median_standardized_break,spearman_break_p_star,probe_years,probe_median_standardized_break,probe_normal_quantile,lowest_p_star_year,lowest_p_star,lowest_p_star_standardized_break
+0.241763,72,4.4,1.25792e-05,-0.130342,0.998002,4,-0.735021,-1.28155,1987,0.0275591,-1.85659

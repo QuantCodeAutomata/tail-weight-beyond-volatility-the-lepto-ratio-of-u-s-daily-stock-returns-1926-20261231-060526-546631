@@ -1,0 +1,16 @@
+quantity,paper,replicated,verdict
+Gaussian population lepto ratio,0.3634,0.363374,reproduced
+Gaussian optimal left share p*,0.5,0.500105,reproduced
+Gaussian right child mean,0.7979,0.798116,reproduced
+Gaussian left child mean,-0.7979,-0.79778,reproduced
+Gaussian Geary ratio G,0.798,0.797888,reproduced
+Gaussian 1 - G^2 (bound attained),0.3634,0.363374,reproduced
+Appendix A argmax of B(z),0.000,0,reproduced
+"Mean lepto ratio, n = 250",0.3596,0.359698,reproduced
+"Sd of lepto ratio, n = 250",0.021,0.0211273,reproduced
+"Mean lepto ratio, n = 100",0.353,0.353309,reproduced
+"Population lepto ratio, uniform",0.25,0.25003,reproduced
+"Population lepto ratio, student_t",0.437,0.437333,reproduced
+"Population lepto ratio, laplace",0.500,0.500108,reproduced
+Largest violation of lR^2 <= first Geary bound,1e-12,5.21805e-15,reproduced
+Largest violation of first <= second Geary bound,1e-12,0,reproduced

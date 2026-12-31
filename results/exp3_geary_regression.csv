@@ -1,0 +1,2 @@
+correlation,intercept,slope,slope_se_hc1,r2,joint_t_bound,joint_t_ln_k,max_overshoot,years_above_bound,gap_balance_correlation
+0.963015,0.0726485,0.813605,0.0396938,0.927399,9.68125,2.53105,0,0,-0.865959

@@ -1,0 +1,3 @@
+model,mu,omega,alpha[1],beta[1],persistence,half_life,long_run_variance,long_run_volatility,loglikelihood,gamma[1],nu
+GARCH-normal,0.056189,0.0136955,0.105002,0.883828,0.98883,61.7084,1.22613,1.10731,-32458.6,,
+GJR-t,0.062015,0.010774,0.0369378,0.89353,0.989121,63.3671,0.990347,0.995162,-31330.7,0.117307,5.94026

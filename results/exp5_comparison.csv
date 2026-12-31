@@ -1,0 +1,21 @@
+quantity,paper,replicated,verdict
+Table 3 EWMA: mean_lr2,0.4345,0.434513,reproduced
+Table 3 EWMA: excess,0.0749,0.0748794,reproduced
+Table 3 EWMA: share_removed,0.18,0.176363,reproduced
+Table 3 EWMA: reject_5pct,81,82,reproduced
+Table 3 EWMA: reject_1pct,69,68,reproduced
+Table 3 EWMA: pooled_z,36.3,36.3258,reproduced
+Table 3 EWMA: paired_t,4.3,4.25446,reproduced
+Table 3 EWMA: wilcoxon_p,0.0001,2.1073e-05,reproduced
+Table 3 Rolling 21-day: mean_lr2,0.4401,0.440123,reproduced
+Table 3 Rolling 21-day: excess,0.0806,0.0804897,reproduced
+Table 3 Rolling 21-day: share_removed,0.11,0.114652,reproduced
+Table 3 Rolling 21-day: reject_5pct,85,85,reproduced
+Table 3 Rolling 21-day: reject_1pct,72,71,reproduced
+Table 3 Rolling 21-day: pooled_z,38.9,39.0339,reproduced
+Table 3 Rolling 21-day: paired_t,2.1,2.09382,reproduced
+Table 3 Rolling 21-day: wilcoxon_p,0.15,0.151635,reproduced
+"share removed, rank of GJR-t",1,1,reproduced
+"share removed, rank of GARCH-normal",2,2,reproduced
+"share removed, rank of EWMA",3,3,reproduced
+"share removed, rank of Rolling 21-day",4,4,reproduced

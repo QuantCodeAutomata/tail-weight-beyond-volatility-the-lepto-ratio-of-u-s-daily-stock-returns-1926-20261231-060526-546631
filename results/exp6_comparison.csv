@@ -1,0 +1,27 @@
+quantity,paper,replicated,verdict
+t null: rejections,22,22,reproduced
+t null: too_fat,10,10,reproduced
+t null: too_thin,12,12,reproduced
+t null: binomial_p,4e-9,3.88451e-09,reproduced
+t null: mean_lr2,0.4224,0.42245,reproduced
+t null: null_mean,0.4296,0.429674,reproduced
+t null: pooled_z,-2.1,-2.06724,reproduced
+t(5.94) population lepto ratio,0.438,0.438761,reproduced
+1940s mean ratio,0.495,0.495406,reproduced
+1970s mean ratio,0.383,0.382674,reproduced
+Table 4 persistence fitted: half_life,64,63.3671,reproduced
+Table 4 persistence fitted: loglikelihood_change,0,0,reproduced
+Table 4 persistence fitted: too_fat,10,10,reproduced
+Table 4 persistence fitted: too_thin,12,12,reproduced
+Table 4 persistence 0.98: half_life,34,34.3096,reproduced
+Table 4 persistence 0.98: loglikelihood_change,-56,-56.1058,reproduced
+Table 4 persistence 0.98: too_fat,9,7,partially reproduced
+Table 4 persistence 0.98: too_thin,12,13,reproduced
+Table 4 persistence 0.95: half_life,13.5,13.5134,reproduced
+Table 4 persistence 0.95: loglikelihood_change,-447,-447.862,reproduced
+Table 4 persistence 0.95: too_fat,7,7,reproduced
+Table 4 persistence 0.95: too_thin,12,14,partially reproduced
+Table 4 persistence 0.9: half_life,6.6,6.57881,reproduced
+Table 4 persistence 0.9: loglikelihood_change,-1017,-1018.27,reproduced
+Table 4 persistence 0.9: too_fat,6,5,partially reproduced
+Table 4 persistence 0.9: too_thin,12,12,reproduced

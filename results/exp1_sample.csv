@@ -1,0 +1,2 @@
+first_date,last_date,trading_days,fiscal_years,min_days_per_year,median_days_per_year,max_days_per_year,pooled_lr2,pooled_break_point,pooled_p_star,years_matching_sklearn_tree
+1926-07-01,2026-06-30,26274,100,228,253,302,0.578192,-0.265,0.305207,100

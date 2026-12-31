@@ -1,0 +1,2 @@
+intercept,slope,r2,doubling_effect,augmented_r2,t_skew,t_ln_sigma2,t_trend,max_abs_t_added
+0.280578,0.0986273,0.813526,0.0683632,0.826866,1.54645,1.51996,0.341102,1.54645

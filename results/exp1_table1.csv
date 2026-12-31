@@ -1,0 +1,6 @@
+statistic,mean,median,min,min_year,max,max_year
+Lepto ratio,0.450546,0.442672,0.324567,1976,0.63722,1939
+Total energy (%^2),1.13011,0.605151,0.172049,1964,7.8758,2008
+Excess kurtosis,3.66024,2.03168,-0.495647,1976,35.6389,1987
+Mean absolute deviation (% per day),0.684936,0.573985,0.294626,1964,2.05534,1932
+Optimal left child p*,0.406893,0.416667,0.0275591,1987,0.730159,1984

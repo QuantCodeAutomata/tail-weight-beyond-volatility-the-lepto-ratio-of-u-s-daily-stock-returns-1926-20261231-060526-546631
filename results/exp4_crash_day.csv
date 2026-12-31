@@ -1,0 +1,3 @@
+model,return,forecast_volatility,z
+GARCH-normal,-17.44,2.09342,-8.35771
+GJR-t,-17.44,2.49469,-7.01571

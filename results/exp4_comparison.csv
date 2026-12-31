@@ -1,0 +1,41 @@
+quantity,paper,replicated,verdict
+GARCH-normal: mu,0.0562,0.056189,reproduced
+GARCH-normal: omega,0.0137,0.0136955,reproduced
+GARCH-normal: alpha[1],0.105,0.105002,reproduced
+GARCH-normal: beta[1],0.884,0.883828,reproduced
+GARCH-normal: persistence,0.989,0.98883,reproduced
+GARCH-normal: half_life,62,61.7084,reproduced
+GARCH-normal: long_run_variance,1.22,1.22613,reproduced
+GARCH-normal: long_run_volatility,1.11,1.10731,reproduced
+GJR-t: omega,0.0108,0.010774,reproduced
+GJR-t: alpha[1],0.037,0.0369378,reproduced
+GJR-t: gamma[1],0.117,0.117307,reproduced
+GJR-t: beta[1],0.894,0.89353,reproduced
+GJR-t: nu,5.94,5.94026,reproduced
+GJR-t: half_life,64,63.3671,reproduced
+19 Oct 1987: return,-17.4,-17.44,reproduced
+19 Oct 1987 GARCH-normal: forecast volatility,2.1,2.09342,reproduced
+19 Oct 1987 GARCH-normal: z,-8.4,-8.35771,reproduced
+19 Oct 1987 GJR-t: forecast volatility,2.5,2.49469,reproduced
+19 Oct 1987 GJR-t: z,-7.0,-7.01571,reproduced
+Table 3 raw: mean_lr2,0.4505,0.450546,reproduced
+Table 3 raw: excess,0.0910,0.0909131,reproduced
+Table 3 raw: reject_5pct,88,88,reproduced
+Table 3 raw: reject_1pct,79,79,reproduced
+Table 3 raw: pooled_z,44.1,44.1041,reproduced
+Table 3 GARCH-normal: mean_lr2,0.4277,0.427724,reproduced
+Table 3 GARCH-normal: excess,0.0681,0.068091,reproduced
+Table 3 GARCH-normal: share_removed,0.25,0.251031,reproduced
+Table 3 GARCH-normal: reject_5pct,79,79,reproduced
+Table 3 GARCH-normal: reject_1pct,61,61,reproduced
+Table 3 GARCH-normal: pooled_z,33.1,33.0326,reproduced
+Table 3 GARCH-normal: paired_t,5.7,5.67724,reproduced
+Table 3 GARCH-normal: wilcoxon_p,0.0001,2.98048e-08,reproduced
+Table 3 GJR-t: mean_lr2,0.4224,0.42245,reproduced
+Table 3 GJR-t: excess,0.0629,0.0628169,reproduced
+Table 3 GJR-t: share_removed,0.31,0.309045,reproduced
+Table 3 GJR-t: reject_5pct,73,75,reproduced
+Table 3 GJR-t: reject_1pct,56,55,reproduced
+Table 3 GJR-t: pooled_z,30.1,30.474,reproduced
+Table 3 GJR-t: paired_t,6.2,6.15493,reproduced
+Table 3 GJR-t: wilcoxon_p,0.0001,6.34767e-09,reproduced
