@@ -42,6 +42,22 @@ def noise_check(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> pd.
     return table[["series", "mean_lr2", "null_mean", "excess", "pooled_z"]]
 
 
+def mean_convention_sensitivity(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> pd.DataFrame:
+    """Table 3 statistics of both filters under other mean conventions (the paper specifies none)."""
+    mean = float(returns.mean())
+    previous = returns.rolling(config.ROLLING_WINDOW)
+    window_demeaned = (returns - previous.mean().shift(1)) / previous.std(ddof=0).shift(1)
+    variants = {
+        "EWMA, zero mean": ewma_filter(returns).standardized,
+        "EWMA, full-sample mean": ewma_filter(returns, mean=mean).standardized,
+        "Rolling 21-day, zero mean": rolling_filter(returns).standardized,
+        "Rolling 21-day, full-sample mean": rolling_filter(returns, mean=mean).standardized,
+        "Rolling 21-day, window mean": window_demeaned.dropna(),
+    }
+    table = filter_table(returns, variants, n_samples)
+    return table[table["series"] != "raw"]
+
+
 def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, pd.DataFrame]:
     """Table 3 for all four filters and the noise check."""
     filtered = {
@@ -52,6 +68,7 @@ def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, p
     return {
         "table3": filter_table(returns, filtered, n_samples),
         "noise_check": noise_check(returns, n_samples),
+        "mean_convention": mean_convention_sensitivity(returns, n_samples),
     }
 
 
@@ -72,6 +89,7 @@ def main() -> None:
     result = run(load_market_excess_returns())
     save_table(result["table3"], "exp5_table3")
     save_table(result["noise_check"], "exp5_noise_check")
+    save_table(result["mean_convention"], "exp5_mean_convention")
     save_comparison(comparison_rows(result), "exp5")
 
 

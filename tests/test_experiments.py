@@ -17,6 +17,8 @@ def test_exp1_annual_lepto_ratios(market_slice: pd.Series) -> None:
     assert sample["years_matching_sklearn_tree"] == 10
     assert sample["pooled_lr2"] > result["annual"]["lr2"].median()
     assert result["annual"].loc[1987, "p_star"] < 0.1
+    moments = result["moment_convention"].set_index("estimator")["max"]
+    assert moments["bias-corrected"] > moments["1/n moment ratios"]
 
 
 def test_exp2_simulations() -> None:
@@ -63,11 +65,14 @@ def test_exp5_alternative_filters(market_slice: pd.Series) -> None:
     assert (table["excess"] > 0).all()
     noise = result["noise_check"].set_index("series")["excess"]
     assert noise["unfiltered"] < noise["EWMA"] < noise["Rolling 21-day"]
+    variants = result["mean_convention"].set_index("series")["mean_lr2"]
+    assert len(variants) == 5
+    assert variants["EWMA, zero mean"] == pytest.approx(table.loc["EWMA", "mean_lr2"])
 
 
 @pytest.mark.market_data
 def test_exp6_model_null(market_slice: pd.Series) -> None:
-    result = exp6.run(market_slice, N_SAMPLES)
+    result = exp6.run(market_slice, N_SAMPLES, N_SAMPLES)
     test = result["null_test"].iloc[0]
     assert test["rejections"] == test["too_fat"] + test["too_thin"]
     table = result["table4"]

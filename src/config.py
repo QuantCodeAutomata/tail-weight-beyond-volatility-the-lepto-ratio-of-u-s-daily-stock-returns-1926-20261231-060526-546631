@@ -77,6 +77,8 @@ REJECTION_LEVELS = (0.05, 0.01)
 T_NULL_LEVEL = 0.05
 # Additional seeds of the t null, used to measure the simulation noise of the counts.
 T_NULL_SENSITIVITY_SEEDS = (1, 2, 3, 4)
+# Samples per year length of the high-precision t null, a check on the counts; not in the paper.
+T_NULL_PRECISION_SAMPLES = 200_000
 # Degrees of freedom of the t null reported in Section 7; used for the constrained refits.
 T_NULL_DF_PAPER = 5.94
 # Persistence of the constrained GJR-GARCH-t fits (dimensionless); Table 4 labels them by

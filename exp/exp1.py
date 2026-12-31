@@ -6,6 +6,7 @@ Reproduces Table 1 and the pooled 1926-2026 lepto ratio (Section 5).
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy import stats
 from sklearn.tree import DecisionTreeRegressor
 
 from data.data_loader import load_market_excess_returns
@@ -43,6 +44,24 @@ def table1_comparison(summary: pd.DataFrame) -> list[dict[str, object]]:
     return rows
 
 
+def moment_convention(returns: pd.Series) -> pd.DataFrame:
+    """Summary of annual excess kurtosis with and without the small-sample correction."""
+    years = split_by_fiscal_year(returns).values()
+    rows = []
+    for label, bias in (("bias-corrected", False), ("1/n moment ratios", True)):
+        kurtosis = pd.Series([stats.kurtosis(values, bias=bias) for values in years])
+        rows.append(
+            {
+                "estimator": label,
+                "mean": kurtosis.mean(),
+                "median": kurtosis.median(),
+                "min": kurtosis.min(),
+                "max": kurtosis.max(),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def run(returns: pd.Series) -> dict[str, object]:
     """Annual statistics, Table 1, pooled lepto ratio and sample checks."""
     annual = annual_statistics(returns)
@@ -64,7 +83,12 @@ def run(returns: pd.Series) -> dict[str, object]:
         "pooled_p_star": pooled["p_star"],
         "years_matching_sklearn_tree": int(np.sum(agreement)),
     }
-    return {"annual": annual, "summary": summary_table(annual), "sample": sample}
+    return {
+        "annual": annual,
+        "summary": summary_table(annual),
+        "sample": sample,
+        "moment_convention": moment_convention(returns),
+    }
 
 
 def plot_annual_ratio(annual: pd.DataFrame) -> None:
@@ -94,6 +118,7 @@ def main() -> None:
     ]
     save_table(summary, "exp1_table1")
     save_table(pd.DataFrame([sample]), "exp1_sample")
+    save_table(result["moment_convention"], "exp1_moment_convention")
     plot_annual_ratio(result["annual"])
     print(sample)
     save_comparison(rows, "exp1")

@@ -52,17 +52,20 @@ def seed_sensitivity(
     ratios: dict[str, pd.Series],
     lengths: pd.Series,
     n_samples: int,
+    precision_samples: int,
     seeds: tuple[int, ...] = config.T_NULL_SENSITIVITY_SEEDS,
 ) -> pd.DataFrame:
     """Too-fat and too-thin counts of each persistence under re-simulated t nulls."""
     rows = []
-    for seed in seeds:
+    draws = [(seed, n_samples) for seed in seeds] + [(config.SEED, precision_samples)]
+    for seed, n_samples in draws:
         nulls = null_distributions(lengths, n_samples, "student_t", config.T_NULL_DF_PAPER, seed)
         for label, series in ratios.items():
             counts = two_sided_summary(series, lengths, nulls, config.T_NULL_LEVEL)
             rows.append(
                 {
                     "seed": seed,
+                    "null_samples": n_samples,
                     "persistence": label,
                     "too_fat": counts["too_fat"],
                     "too_thin": counts["too_thin"],
@@ -85,7 +88,11 @@ def plot_annual_ratios(
     save_figure(figure, "exp6_figure3_annual_ratios")
 
 
-def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, pd.DataFrame]:
+def run(
+    returns: pd.Series,
+    n_samples: int = config.NULL_SAMPLES,
+    precision_samples: int = config.T_NULL_PRECISION_SAMPLES,
+) -> dict[str, pd.DataFrame]:
     """Test the fitted and the constrained GJR-GARCH-t residuals against the t null."""
     fitted = fit_garch(returns, asymmetric=True, student_t=True)
     ratios = annual_lepto_ratios(fitted.standardized)
@@ -125,7 +132,7 @@ def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, p
         "null_test": pd.DataFrame([test]),
         "decades": decade_means(ratios),
         "table4": pd.DataFrame(rows),
-        "seed_sensitivity": seed_sensitivity(held_ratios, lengths, n_samples),
+        "seed_sensitivity": seed_sensitivity(held_ratios, lengths, n_samples, precision_samples),
     }
 
 
