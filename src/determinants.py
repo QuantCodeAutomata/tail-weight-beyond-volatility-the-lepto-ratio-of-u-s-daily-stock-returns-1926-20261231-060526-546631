@@ -169,6 +169,25 @@ def split_geometry(annual: pd.DataFrame) -> dict[str, float]:
     }
 
 
+def probe_sensitivity(
+    annual: pd.DataFrame,
+    half_widths: tuple[float, ...] = config.P_STAR_PROBE_SENSITIVITY_HALF_WIDTHS,
+) -> pd.DataFrame:
+    """Median standardized break point near the probe left share, by neighbourhood half-width."""
+    standardized = (annual["break_point"] - annual["mean"]) / np.sqrt(annual["sigma2"])
+    rows = []
+    for half_width in half_widths:
+        probe = (annual["p_star"] - config.P_STAR_PROBE).abs() <= half_width
+        rows.append(
+            {
+                "half_width": half_width,
+                "probe_years": int(probe.sum()),
+                "median_standardized_break": float(standardized[probe].median()),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def crash_sensitivity(returns: pd.Series, crash_date: str = config.CRASH_DATE) -> dict[str, float]:
     """Relative change of the crash year's tail measures when the crash day is dropped."""
     day = pd.Timestamp(crash_date)

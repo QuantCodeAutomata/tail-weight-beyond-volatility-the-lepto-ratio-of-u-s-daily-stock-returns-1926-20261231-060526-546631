@@ -1,2 +1,2 @@
-correlation,origin_slope,origin_r2,origin_r2_uncentred,log_slope,log_slope_se_hc1,unit_t_hc1,unit_p_hc1,log_slope_se_hc3,unit_t_hc3,unit_p_hc3
-0.989909,0.471497,0.979645,0.987296,1.02922,0.0144649,2.01975,0.0461392,0.0148434,1.96824,0.0518655
+correlation,origin_slope,origin_r2,origin_r2_centred,log_slope,log_slope_se_hc1,unit_t_hc1,unit_p_hc1,log_slope_se_hc3,unit_t_hc3,unit_p_hc3
+0.989909,0.471497,0.987296,0.979645,1.02922,0.0144649,2.01975,0.0461392,0.0148434,1.96824,0.0518655

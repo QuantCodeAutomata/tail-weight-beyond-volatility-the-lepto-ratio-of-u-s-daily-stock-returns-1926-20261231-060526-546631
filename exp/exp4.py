@@ -86,6 +86,10 @@ def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, p
     }
 
 
+# Section 7: the ratio falls in 73-74% of years under the GARCH filters.
+FALLING_SHARE_PAPER = {"GARCH-normal": "0.73", "GJR-t": "0.74"}
+
+
 def comparison_rows(result: dict[str, pd.DataFrame]) -> list[dict[str, object]]:
     """Every estimate, crash-day value and Table 3 entry next to its replication."""
     estimates = result["estimates"].set_index("model")
@@ -100,6 +104,11 @@ def comparison_rows(result: dict[str, pd.DataFrame]) -> list[dict[str, object]]:
         rows.append(comparison_row(f"19 Oct 1987 {model}: forecast volatility", volatility, crash.loc[model, "forecast_volatility"]))
         rows.append(comparison_row(f"19 Oct 1987 {model}: z", z, crash.loc[model, "z"]))
     paper = {name: TABLE3_PAPER[name] for name in SERIES}
+    table3 = result["table3"].set_index("series")
+    rows += [
+        comparison_row(f"{name}: share of years where the ratio falls", share, table3.loc[name, "share_of_years_falling"])
+        for name, share in FALLING_SHARE_PAPER.items()
+    ]
     return rows + table_comparisons(result["table3"], "series", paper, "Table 3")
 
 

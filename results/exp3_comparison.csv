@@ -36,7 +36,7 @@ kurtosis_specification: augmented_r2,0.83,0.826866,reproduced
 kurtosis_specification: max_abs_t_added,1.6,1.54645,reproduced
 scale_invariance: correlation,0.990,0.989909,reproduced
 scale_invariance: origin_slope,0.472,0.471497,reproduced
-scale_invariance: origin_r2,0.987,0.979645,reproduced
+scale_invariance: origin_r2,0.987,0.987296,reproduced
 scale_invariance: log_slope,1.029,1.02922,reproduced
 scale_invariance: log_slope_se_hc1,0.0145,0.0144649,reproduced
 scale_invariance: unit_t_hc1,2.00,2.01975,reproduced
@@ -75,3 +75,4 @@ fiscal 1948: gap below bound,0.06,0.0586536,reproduced
 fiscal 1948: p*,0.187,0.187279,reproduced
 fiscal 2017: gap below bound,0.06,0.0574681,reproduced
 fiscal 2017: p*,0.104,0.103586,reproduced
+named years among the four lowest ratios,4,4,reproduced

@@ -59,6 +59,8 @@ LOPSIDED_YEARS = (1929, 1987, 2019, 1948, 2017)
 P_STAR_PROBE = 0.1
 # Half-width of the p* neighbourhood of the probe; not specified in the paper.
 P_STAR_PROBE_HALF_WIDTH = 0.03
+# Alternative half-widths of the probe neighbourhood for the sensitivity table.
+P_STAR_PROBE_SENSITIVITY_HALF_WIDTHS = (0.01, 0.02, 0.03, 0.05)
 # Draws per Student-t population ratio in the kurtosis mapping (Section 3).
 T_MAPPING_DRAWS = 2_000_000
 
@@ -73,6 +75,8 @@ REJECTION_LEVELS = (0.05, 0.01)
 # --- Model's own null and constrained refits (Sections 7-8) ---
 # Two-sided significance level against the t null (Section 7).
 T_NULL_LEVEL = 0.05
+# Additional seeds of the t null, used to measure the simulation noise of the counts.
+T_NULL_SENSITIVITY_SEEDS = (1, 2, 3, 4)
 # Degrees of freedom of the t null reported in Section 7; used for the constrained refits.
 T_NULL_DF_PAPER = 5.94
 # Persistence of the constrained GJR-GARCH-t fits (dimensionless); Table 4 labels them by

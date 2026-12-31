@@ -18,6 +18,8 @@ GJR-t: half_life,64,63.3671,reproduced
 19 Oct 1987 GARCH-normal: z,-8.4,-8.35771,reproduced
 19 Oct 1987 GJR-t: forecast volatility,2.5,2.49469,reproduced
 19 Oct 1987 GJR-t: z,-7.0,-7.01571,reproduced
+GARCH-normal: share of years where the ratio falls,0.73,0.73,reproduced
+GJR-t: share of years where the ratio falls,0.74,0.74,reproduced
 Table 3 raw: mean_lr2,0.4505,0.450546,reproduced
 Table 3 raw: excess,0.0910,0.0909131,reproduced
 Table 3 raw: reject_5pct,88,88,reproduced

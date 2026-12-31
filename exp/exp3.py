@@ -7,6 +7,7 @@ split-geometry and single-day results of Sections 4.3 and 6, and Figures 1 and 2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.ticker import NullFormatter
 from scipy import stats
 
 from data.data_loader import load_market_excess_returns
@@ -18,6 +19,7 @@ from src.determinants import (
     geary_regression,
     kurtosis_specification,
     lopsided_years,
+    probe_sensitivity,
     scale_invariance,
     split_geometry,
     student_t_mapping,
@@ -100,6 +102,10 @@ LOPSIDED_PAPER = {
 }
 
 
+# Section 6: the four fiscal years with the lowest ratios, within noise of the Gaussian level.
+LOWEST_YEARS_PAPER = (1976, 1975, 2004, 1968)
+
+
 def run(returns: pd.Series, mapping_draws: int = config.T_MAPPING_DRAWS) -> dict[str, object]:
     """All cross-year analyses of the annual lepto ratio."""
     annual = annual_statistics(returns)
@@ -130,6 +136,9 @@ def comparison_rows(result: dict[str, object], lopsided: pd.DataFrame) -> list[d
     for year, (gap, p_star) in LOPSIDED_PAPER.items():
         rows.append(comparison_row(f"fiscal {year}: gap below bound", gap, by_year.loc[year, "gap"]))
         rows.append(comparison_row(f"fiscal {year}: p*", p_star, by_year.loc[year, "p_star"]))
+    lowest = set(result["annual"]["lr2"].nsmallest(len(LOWEST_YEARS_PAPER)).index)
+    named = len(lowest & set(LOWEST_YEARS_PAPER))
+    rows.append(comparison_row("named years among the four lowest ratios", "4", named, "exact"))
     return rows
 
 
@@ -151,6 +160,7 @@ def plot_tail_and_scale(annual: pd.DataFrame, result: dict[str, object]) -> None
     right.plot(line, scale["origin_slope"] * line, color="black", label=f"{scale['origin_slope']:.3f} x")
     right.set_xscale("log")
     right.set_yscale("log")
+    right.xaxis.set_minor_formatter(NullFormatter())
     right.set_xlabel("Total energy (%^2)")
     right.set_ylabel("Lepto-variance (%^2)")
     right.set_title("Scale invariance")
@@ -185,6 +195,7 @@ def main() -> None:
     result = run(load_market_excess_returns())
     lopsided = lopsided_years(result["annual"])
     save_table(result["table2"], "exp3_table2")
+    save_table(probe_sensitivity(result["annual"]), "exp3_probe_sensitivity")
     for analysis in SECTION6_PAPER:
         save_table(pd.DataFrame([result[analysis]]), f"exp3_{analysis}")
     plot_tail_and_scale(result["annual"], result)

@@ -25,3 +25,5 @@ Table 4 persistence 0.9: half_life,6.6,6.57881,reproduced
 Table 4 persistence 0.9: loglikelihood_change,-1017,-1018.27,reproduced
 Table 4 persistence 0.9: too_fat,6,5,partially reproduced
 Table 4 persistence 0.9: too_thin,12,12,reproduced
+Table 4: too-fat count never rises as the half-life shortens (1 = holds),1,1,reproduced
+Table 4: too-thin count is the same at every half-life (1 = holds),1,0,not reproduced

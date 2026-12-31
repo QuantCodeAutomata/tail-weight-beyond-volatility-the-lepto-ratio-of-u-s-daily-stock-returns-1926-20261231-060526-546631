@@ -3,6 +3,7 @@
 Reproduces the two-sided tests and decade means of Sections 7-8 and Table 4.
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -10,7 +11,7 @@ from data.data_loader import load_market_excess_returns
 from src import config
 from src.annual import annual_lepto_ratios
 from src.inference import two_sided_summary, year_lengths
-from src.report import comparison_row, save_comparison, save_table, table_comparisons
+from src.report import comparison_row, save_comparison, save_figure, save_table, table_comparisons
 from src.simulation import null_distributions, population_lepto
 from src.volatility import (
     constrained_gjr_t,
@@ -47,6 +48,43 @@ def decade_means(ratios: pd.Series) -> pd.DataFrame:
     return means.rename_axis("decade").reset_index()
 
 
+def seed_sensitivity(
+    ratios: dict[str, pd.Series],
+    lengths: pd.Series,
+    n_samples: int,
+    seeds: tuple[int, ...] = config.T_NULL_SENSITIVITY_SEEDS,
+) -> pd.DataFrame:
+    """Too-fat and too-thin counts of each persistence under re-simulated t nulls."""
+    rows = []
+    for seed in seeds:
+        nulls = null_distributions(lengths, n_samples, "student_t", config.T_NULL_DF_PAPER, seed)
+        for label, series in ratios.items():
+            counts = two_sided_summary(series, lengths, nulls, config.T_NULL_LEVEL)
+            rows.append(
+                {
+                    "seed": seed,
+                    "persistence": label,
+                    "too_fat": counts["too_fat"],
+                    "too_thin": counts["too_thin"],
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def plot_annual_ratios(
+    raw: pd.Series, standardized: pd.Series, gaussian_mean: float, t_mean: float
+) -> None:
+    """Figure 3: annual lepto ratio of raw and standardized returns with both null means."""
+    figure, axis = plt.subplots(figsize=(11, 4.5))
+    axis.plot(raw.index, raw, marker="o", markersize=3, label="raw returns")
+    axis.plot(standardized.index, standardized, marker="o", markersize=3, label="GJR-GARCH-t standardized")
+    axis.axhline(gaussian_mean, color="grey", linestyle="--", label=f"Gaussian null mean {gaussian_mean:.3f}")
+    axis.axhline(t_mean, color="black", linestyle=":", label=f"t({config.T_NULL_DF_PAPER}) null mean {t_mean:.3f}")
+    axis.set(title="Annual lepto ratio", xlabel="fiscal year (starting year)", ylabel="lepto ratio")
+    axis.legend()
+    save_figure(figure, "exp6_figure3_annual_ratios")
+
+
 def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, pd.DataFrame]:
     """Test the fitted and the constrained GJR-GARCH-t residuals against the t null."""
     fitted = fit_garch(returns, asymmetric=True, student_t=True)
@@ -65,11 +103,12 @@ def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, p
     for target in config.CONSTRAINED_PERSISTENCE:
         fits[(f"{target:g}", "long-run variance held")] = constrained_gjr_t(returns, fitted, target)
         fits[(f"{target:g}", "re-estimated")] = refit_constrained_gjr_t(returns, fitted, target)
-    rows = []
+    rows, held_ratios = [], {}
     for (label, method), fit in fits.items():
-        counts = two_sided_summary(
-            annual_lepto_ratios(fit.standardized), lengths, nulls, config.T_NULL_LEVEL
-        )
+        fit_ratios = annual_lepto_ratios(fit.standardized)
+        if method != "re-estimated":
+            held_ratios[label] = fit_ratios
+        counts = two_sided_summary(fit_ratios, lengths, nulls, config.T_NULL_LEVEL)
         rows.append(
             {
                 "persistence": label,
@@ -86,6 +125,7 @@ def run(returns: pd.Series, n_samples: int = config.NULL_SAMPLES) -> dict[str, p
         "null_test": pd.DataFrame([test]),
         "decades": decade_means(ratios),
         "table4": pd.DataFrame(rows),
+        "seed_sensitivity": seed_sensitivity(held_ratios, lengths, n_samples),
     }
 
 
@@ -104,12 +144,35 @@ def comparison_rows(result: dict[str, pd.DataFrame]) -> list[dict[str, object]]:
         label: {column: (value, "value") for column, value in zip(TABLE4_COLUMNS, values, strict=True)}
         for label, values in TABLE4_PAPER.items()
     }
-    return rows + table_comparisons(main_rows, "persistence", paper, "Table 4 persistence")
+    too_fat = main_rows.sort_values("half_life", ascending=False)["too_fat"]
+    rows += table_comparisons(main_rows, "persistence", paper, "Table 4 persistence")
+    rows.append(
+        comparison_row(
+            "Table 4: too-fat count never rises as the half-life shortens (1 = holds)",
+            "1", int(too_fat.is_monotonic_decreasing), "exact",
+        )
+    )
+    rows.append(
+        comparison_row(
+            "Table 4: too-thin count is the same at every half-life (1 = holds)",
+            "1", int(main_rows["too_thin"].nunique() == 1), "exact",
+        )
+    )
+    return rows
 
 
 def main() -> None:
-    """Run the experiment on the full sample and save its aggregates."""
-    result = run(load_market_excess_returns())
+    """Run the experiment on the full sample and save its aggregates and Figure 3."""
+    returns = load_market_excess_returns()
+    result = run(returns)
+    standardized = fit_garch(returns, asymmetric=True, student_t=True).standardized
+    gaussian = null_distributions(year_lengths(returns), config.NULL_SAMPLES)
+    plot_annual_ratios(
+        annual_lepto_ratios(returns),
+        annual_lepto_ratios(standardized),
+        float(np.mean([gaussian[n].mean() for n in year_lengths(returns)])),
+        float(result["null_test"]["null_mean"].iloc[0]),
+    )
     for name, table in result.items():
         save_table(table, f"exp6_{name}")
     save_comparison(comparison_rows(result), "exp6")
